@@ -618,7 +618,20 @@
     updateLineNumbers();
 
     document.getElementById('hint-banner').classList.add('hidden');
-    document.getElementById('btn-next-quest').classList.add('hidden');
+    const nextBtn = document.getElementById('btn-next-quest');
+    const topNextBtn = document.getElementById('btn-top-next-quest');
+    const prevBtn = document.getElementById('btn-prev-quest');
+    const hasNext = !!getNextLessonId();
+    const hasPrev = !!getPrevLessonId();
+
+    nextBtn.classList.remove('hidden', 'btn-success');
+    nextBtn.classList.add('btn-glass');
+    nextBtn.textContent = hasNext ? 'Next →' : '🏆 Trophy Room →';
+    if (topNextBtn) topNextBtn.textContent = hasNext ? 'Next →' : '🏆 Trophy Room';
+    if (prevBtn) {
+      prevBtn.disabled = !hasPrev;
+      prevBtn.style.opacity = hasPrev ? '1' : '0.45';
+    }
     const fb = document.getElementById('run-feedback');
     fb.className = 'status-feedback';
     fb.innerHTML = 'Ready! Edit code or tap 🧩 blocks, then hit <strong>Run &amp; Animate</strong>.';
@@ -638,7 +651,10 @@
       mascotEl.innerHTML = mascotSvg('celebrate', 68);
       fb.className = 'status-feedback ok';
       fb.textContent = '🎉 Quest Cleared! Awesome job!';
-      document.getElementById('btn-next-quest').classList.remove('hidden');
+      const nextBtn = document.getElementById('btn-next-quest');
+      nextBtn.classList.remove('hidden', 'btn-glass');
+      nextBtn.classList.add('btn-success');
+      nextBtn.textContent = getNextLessonId() ? 'Next Quest →' : '🏆 Trophy Room →';
 
       const firstTime = !state.completed.includes(lesson.id);
       if (firstTime) {
@@ -675,6 +691,11 @@
     else if (lesson.engine === 'php') res = Engines.renderPhpStage(viewport, controls, code, lesson, consoleEl, isRun, (o) => handleRunOutcome(lesson, o));
 
     if (isRun && !res.async) handleRunOutcome(lesson, res);
+  }
+
+  function getPrevLessonId() {
+    const idx = lessons.findIndex((l) => l.id === state.currentLessonId);
+    return idx <= 0 ? null : lessons[idx - 1].id;
   }
 
   function getNextLessonId() {
@@ -891,11 +912,18 @@
       document.getElementById('concept-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
       renderConceptAnimation(getCurrentLesson());
     };
-    document.getElementById('btn-next-quest').onclick = () => {
+    function goNextQuest() {
       Sound.pop();
       const nextId = getNextLessonId();
       if (nextId) loadLesson(nextId);
       else switchView('badges');
+    }
+    document.getElementById('btn-next-quest').onclick = goNextQuest;
+    document.getElementById('btn-top-next-quest').onclick = goNextQuest;
+    document.getElementById('btn-prev-quest').onclick = () => {
+      Sound.pop();
+      const prevId = getPrevLessonId();
+      if (prevId) loadLesson(prevId);
     };
 
     document.getElementById('btn-cel-stay').onclick = () => {
