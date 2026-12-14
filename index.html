@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codiee — Where Code Comes Alive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Silky 60fps Starfield + Aurora Mesh -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+  <div class="aurora-mesh" aria-hidden="true">
+    <span class="aurora a1"></span>
+    <span class="aurora a2"></span>
+    <span class="aurora a3"></span>
+  </div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Glass Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand-btn" id="btn-home" title="Codiee Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 44 44" width="38" height="38">
+            <defs>
+              <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a855f7"/>
+                <stop offset="50%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#34d399"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="40" height="40" rx="14" fill="url(#logoGrad)"/>
+            <rect x="9" y="13" width="26" height="19" rx="7" fill="#090d1c"/>
+            <circle cx="17" cy="22" r="3.2" fill="#38bdf8" class="logo-eye"/>
+            <circle cx="27" cy="22" r="3.2" fill="#34d399" class="logo-eye"/>
+            <path d="M18 28 Q22 31 26 28" stroke="#f8fafc" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <line x1="22" y1="6" x2="22" y2="13" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="22" cy="5.5" r="2.6" fill="#fde047"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Codiee</span>
+          <span class="brand-tag">CODE • PLAY • CREATE</span>
+        </span>
+      </button>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button class="nav-tab active" data-view="map">Explore</button>
+        <button class="nav-tab" data-view="studio" id="nav-studio">Studio</button>
+        <button class="nav-tab" data-view="arcade">Code Blitz</button>
+        <button class="nav-tab" data-view="playground">Sandbox</button>
+        <button class="nav-tab" data-view="badges">Wardrobe</button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="stat-pill" title="Active coding streak">
+          <span>🔥</span>
+          <strong id="stat-streak">1</strong>
+        </div>
+
+        <div class="xp-pill" title="Experience points &amp; level">
+          <div class="xp-top">
+            <span class="level-badge" id="stat-level">Lv. 1</span>
+            <span class="xp-text"><span id="stat-xp">0</span> XP</span>
+          </div>
+          <div class="xp-bar-track">
+            <div class="xp-bar-fill" id="xp-bar-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <button class="icon-btn" id="btn-voice" title="Toggle Codiee Voice" aria-label="Toggle Voice">🗣️</button>
+        <button class="icon-btn" id="btn-wardrobe-quick" title="Customize Codiee" aria-label="Customize Codiee">👑</button>
+        <button class="icon-btn" id="btn-sound" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <button class="icon-btn" id="btn-theme" title="Cycle Theme (Cosmic / Candy / Sunset)" aria-label="Switch Theme">🌌</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== VIEW 1: EXPLORE / QUEST UNIVERSE ==================== -->
+    <section id="view-map" class="view active">
+      <!-- Flagship Editorial Hero -->
+      <div class="hero-card">
+        <div class="hero-left">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot"></span>
+            Interactive Animated Coding World
+          </div>
+          <h1>Coding isn’t boring.<br/><span class="gradient-text">Watch it come alive.</span></h1>
+          <p class="hero-sub">
+            Master <strong>HTML, CSS, Python, Java &amp; PHP</strong> through living animations, playful missions,
+            and arcade challenges built to make every student feel like a creator from minute one.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary btn-shimmer btn-lg" id="btn-continue-quest">
+              <span>Start Your First Quest</span>
+              <span class="btn-arrow">→</span>
+            </button>
+            <button class="btn btn-arcade btn-lg" id="btn-open-arcade">
+              🕹️ Play Code Blitz
+            </button>
+            <button class="btn btn-glass btn-lg" id="btn-open-sandbox">
+              🧪 Sandbox
+            </button>
+          </div>
+          <div class="hero-stats-row">
+            <div class="hero-stat">
+              <strong id="metric-completed">0 / 15</strong>
+              <span>Animated Quests</span>
+            </div>
+            <div class="hero-stat-div"></div>
+            <div class="hero-stat">
+              <strong id="metric-blitz">0 pts</strong>
+              <span>Arcade Best</span>
+            </div>
+            <div class="hero-stat-div"></div>
+            <div class="hero-stat">
+              <strong>5 Worlds</strong>
+              <span>HTML • CSS • Py • Java • PHP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Auto-Playing Magic Showcase + Codiee Mascot -->
+        <div class="hero-right">
+          <div class="magic-preview-card">
+            <div class="magic-preview-top">
+              <div class="mac-dots"><span></span><span></span><span></span></div>
+              <span class="magic-demo-badge" id="hero-demo-lang">LIVE DEMO • CSS</span>
+            </div>
+            <div class="magic-preview-body">
+              <div class="magic-code-pane" id="hero-demo-code">
+                <code>display: flex;<br/>justify-content: center;</code>
+              </div>
+              <div class="magic-arrow-glow">⚡</div>
+              <div class="magic-result-pane" id="hero-demo-visual"></div>
+            </div>
+          </div>
+
+          <div class="hero-mascot-dock">
+            <div class="mascot-hero-wrap" id="hero-mascot" title="Tap Codiee for a tip!"></div>
+            <div class="mascot-speech" id="hero-mascot-bubble">
+              Hey coder! I’m <strong>Codiee</strong> ✨ Pick a floating world below and let’s create something awesome.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bento Highlights: Why Codiee Feels Different -->
+      <div class="bento-strip">
+        <div class="bento-item spotlight-card">
+          <div class="bento-icon bi-1">✦</div>
+          <div>
+            <h3>See Every Line Animate</h3>
+            <p>No dry walls of text. Every tag, loop, class, and server variable triggers instant visual motion.</p>
+          </div>
+        </div>
+        <div class="bento-item spotlight-card">
+          <div class="bento-icon bi-2">◈</div>
+          <div>
+            <h3>Zero-Fear Code Blocks</h3>
+            <p>Type freely or tap glowing syntax chips—built so beginners never freeze at a blank screen.</p>
+          </div>
+        </div>
+        <div class="bento-item spotlight-card">
+          <div class="bento-icon bi-3">★</div>
+          <div>
+            <h3>Play, Level Up &amp; Customize</h3>
+            <p>Earn XP, blast coding bugs in Code Blitz, collect 15 badges, and style your Codiee mascot.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLAYABLE 2D CODING WORLD CANVAS -->
+      <div class="galaxy-map-card playable-world-card">
+        <div class="galaxy-map-header">
+          <div>
+            <span class="section-kicker">PLAYABLE 2D UNIVERSE • LIVE 60FPS GAME</span>
+            <h2>🕹️ Fly Codiee &amp; Explore All 5 Coding Worlds!</h2>
+          </div>
+          <span class="galaxy-tip" id="world-status-text">🕹️ Fly with WASD / Arrows or Click anywhere • Grab golden coins for +10 XP!</span>
+        </div>
+        <div class="playable-world-wrap">
+          <canvas id="playable-world-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Realm Directory -->
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">CURRICULUM WORLDS</span>
+          <h2>Choose Your Coding Realm</h2>
+        </div>
+        <div class="filter-pills" id="realm-filter">
+          <button class="filter-pill active" data-filter="all">All Worlds</button>
+          <button class="filter-pill" data-filter="web">Frontend (HTML &amp; CSS)</button>
+          <button class="filter-pill" data-filter="logic">Logic &amp; Backend (Python • Java • PHP)</button>
+        </div>
+      </div>
+
+      <div class="realms-grid" id="realms-grid"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: LESSON STUDIO ==================== -->
+    <section id="view-studio" class="view">
+      <div class="studio-bar">
+        <div class="studio-bar-left">
+          <button class="btn btn-sm btn-glass" id="btn-back-map">← Universe</button>
+          <span class="realm-tag" id="studio-realm-tag">HTML</span>
+          <div class="studio-quest-switcher" id="studio-quest-switcher"></div>
+        </div>
+        <div class="studio-bar-right">
+          <button class="btn btn-sm btn-soft" id="btn-concept-demo">✨ Replay Concept</button>
+          <button class="btn btn-sm btn-glass" id="btn-reset-code">↺ Reset</button>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Workspace -->
+        <div class="studio-left">
+          <div class="mission-card glass-panel">
+            <div class="mission-mascot" id="studio-mascot"></div>
+            <div class="mission-body">
+              <div class="mission-header-row">
+                <h2 id="lesson-title">Quest Title</h2>
+                <span class="xp-reward" id="lesson-xp">+100 XP</span>
+              </div>
+              <p class="mission-story" id="lesson-story"></p>
+              <div class="objectives-list" id="lesson-objectives"></div>
+            </div>
+          </div>
+
+          <div class="concept-card" id="concept-card">
+            <div class="concept-header">
+              <span class="concept-badge">VISUAL CONCEPT</span>
+              <span id="concept-title" class="concept-title">How it works</span>
+              <button class="btn-mini" id="btn-replay-concept">▶ Replay</button>
+            </div>
+            <div class="concept-stage" id="concept-stage"></div>
+          </div>
+
+          <div class="editor-card">
+            <div class="editor-header">
+              <div class="mac-dots">
+                <span></span><span></span><span></span>
+                <span class="editor-filename" id="editor-filename">index.html</span>
+              </div>
+              <div class="editor-tools">
+                <button class="btn-mini" id="btn-hint">💡 Hint</button>
+                <button class="btn-mini" id="btn-solution">🪄 Auto-Fill</button>
+              </div>
+            </div>
+
+            <div class="blocks-bar">
+              <span class="blocks-label">Tap to insert:</span>
+              <div class="blocks-list" id="code-blocks"></div>
+            </div>
+
+            <div class="code-input-wrap">
+              <div class="line-numbers" id="line-numbers" aria-hidden="true">1</div>
+              <textarea
+                id="code-editor"
+                class="code-editor"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+                autocorrect="off"
+                aria-label="Code editor"
+              ></textarea>
+            </div>
+
+            <div class="hint-banner hidden" id="hint-banner"></div>
+
+            <div class="editor-footer">
+              <div class="status-feedback" id="run-feedback">
+                Ready! Edit code or tap blocks, then press <strong>Run &amp; Animate</strong>.
+              </div>
+              <div class="editor-actions">
+                <button class="btn btn-run btn-shimmer" id="btn-run-code">▶ Run &amp; Animate</button>
+                <button class="btn btn-success hidden" id="btn-next-quest">Next Quest →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Stage -->
+        <div class="studio-right">
+          <div class="stage-card glass-panel">
+            <div class="stage-header">
+              <div class="stage-title-wrap">
+                <span class="live-dot"></span>
+                <span id="stage-title">Live Animated World</span>
+              </div>
+              <div class="stage-controls" id="stage-controls"></div>
+            </div>
+            <div class="stage-viewport" id="stage-viewport"></div>
+            <div class="stage-console" id="stage-console">
+              <div class="console-label">⚡ Live Execution Trace</div>
+              <div class="console-lines" id="console-lines">
+                <div class="console-muted">Press "Run &amp; Animate" (or Ctrl+Enter) to watch your code come alive.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: CODE BLITZ ARCADE ==================== -->
+    <section id="view-arcade" class="view">
+      <div class="arcade-shell">
+        <div class="arcade-top">
+          <div>
+            <span class="section-kicker">ARCADE CHALLENGE • KEYS 1–4 SUPPORTED</span>
+            <h2>⚡ Codiee <span class="gradient-text">Code Blitz</span></h2>
+            <p class="muted">Zap falling Bug Meteors with the matching code laser to build up to a 5× Combo &amp; win bonus XP.</p>
+          </div>
+          <div class="arcade-hud">
+            <div class="arcade-stat"><span>Score</span><strong id="blitz-score">0</strong></div>
+            <div class="arcade-stat"><span>Combo</span><strong id="blitz-combo">x1</strong></div>
+            <div class="arcade-stat"><span>Shields</span><strong id="blitz-lives">❤️❤️❤️</strong></div>
+            <div class="arcade-stat"><span>Time</span><strong id="blitz-time">45s</strong></div>
+          </div>
+        </div>
+
+        <div class="arcade-arena" id="arcade-arena">
+          <canvas id="arcade-canvas" class="arcade-canvas"></canvas>
+
+          <div class="arcade-overlay" id="arcade-overlay">
+            <div class="arcade-overlay-card">
+              <div style="font-size:3rem;margin-bottom:8px" id="arcade-overlay-emoji">🛸</div>
+              <h3 id="arcade-overlay-title">Defend Codiee Station!</h3>
+              <p id="arcade-overlay-desc" class="muted">Fire traveling plasma lasers to explode Bug Asteroids &amp; Boss UFOs! Press keys 1–4 or click cannons below.</p>
+              <button class="btn btn-arcade btn-shimmer btn-lg" id="btn-start-blitz" style="margin-top:18px">🚀 Launch Space Battle</button>
+            </div>
+          </div>
+
+          <div class="arcade-base">
+            <div class="turret-mascot" id="arcade-mascot"></div>
+            <div class="arcade-feedback" id="arcade-feedback">Starfighter online — ready to blast bugs!</div>
+          </div>
+        </div>
+
+        <div class="cannon-grid" id="cannon-grid">
+          <button class="cannon-btn" data-idx="0" disabled>1 • Ready...</button>
+          <button class="cannon-btn" data-idx="1" disabled>2 • Ready...</button>
+          <button class="cannon-btn" data-idx="2" disabled>3 • Ready...</button>
+          <button class="cannon-btn" data-idx="3" disabled>4 • Ready...</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: FREE SANDBOX ==================== -->
+    <section id="view-playground" class="view">
+      <div class="sandbox-header">
+        <div>
+          <span class="section-kicker">UNLIMITED PLAYGROUND</span>
+          <h2>🧪 Creative Code Sandbox</h2>
+          <p class="muted">Break rules, remix presets, and watch HTML, Python, Java &amp; PHP animate in real time.</p>
+        </div>
+        <div class="sandbox-tabs" id="sandbox-tabs">
+          <button class="sandbox-tab active" data-sandbox="web">HTML Live</button>
+          <button class="sandbox-tab" data-sandbox="python">Python Bot</button>
+          <button class="sandbox-tab" data-sandbox="java">Java Mech</button>
+          <button class="sandbox-tab" data-sandbox="php">PHP Kitchen</button>
+        </div>
+      </div>
+
+      <div class="sandbox-grid">
+        <div class="sandbox-editor-panel">
+          <div class="editor-header">
+            <div class="mac-dots">
+              <span></span><span></span><span></span>
+              <span class="editor-filename" id="sandbox-file-label">creative-lab.html</span>
+            </div>
+            <div class="editor-tools">
+              <button class="btn-mini" id="btn-sandbox-preset">🎲 Remix Preset</button>
+              <button class="btn btn-sm btn-run" id="btn-sandbox-run">▶ Run</button>
+            </div>
+          </div>
+          <textarea id="sandbox-editor" class="code-editor sandbox-textarea" spellcheck="false"></textarea>
+        </div>
+        <div class="sandbox-preview-panel glass-panel">
+          <div class="stage-header">
+            <div class="stage-title-wrap">
+              <span class="live-dot"></span>
+              <span id="sandbox-stage-title">Live Creative Canvas</span>
+            </div>
+          </div>
+          <div class="stage-viewport" id="sandbox-viewport"></div>
+          <div class="stage-console">
+            <div class="console-label">⚡ Output</div>
+            <div class="console-lines" id="sandbox-console"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: WARDROBE & TROPHY ROOM ==================== -->
+    <section id="view-badges" class="view">
+      <div class="badges-hero">
+        <span class="section-kicker">PERSONALIZE &amp; COLLECT</span>
+        <h2>🏆 Codiee Wardrobe &amp; Trophy Room</h2>
+        <p class="muted">Style your Codiee companion with custom hats &amp; neon finishes and track every unlocked realm badge.</p>
+      </div>
+
+      <div class="wardrobe-card glass-panel">
+        <div class="wardrobe-preview">
+          <div class="wardrobe-podium">
+            <div class="wardrobe-stage-glow" id="wardrobe-mascot"></div>
+            <div class="podium-ring"></div>
+          </div>
+          <div class="wardrobe-name" id="wardrobe-title">Spark Apprentice Codiee</div>
+        </div>
+        <div class="wardrobe-controls">
+          <div>
+            <h4>🎩 Accessories &amp; Headgear</h4>
+            <div class="wardrobe-options" id="hat-options"></div>
+          </div>
+          <div>
+            <h4>✨ Neon Body Finish</h4>
+            <div class="wardrobe-options" id="skin-options"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-summary-grid" id="progress-summary-grid"></div>
+      <h3 class="sub-heading">Collector Badges</h3>
+      <div class="badges-grid" id="badges-grid"></div>
+      <div class="danger-zone">
+        <button class="btn btn-sm btn-glass" id="btn-reset-progress">🗑️ Reset Saved Progress</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Celebration Modal -->
+  <div class="celebration-modal hidden" id="celebration-modal" role="dialog" aria-modal="true">
+    <div class="celebration-card">
+      <div class="celebration-mascot" id="celebration-mascot"></div>
+      <div class="celebration-badge-icon" id="celebration-badge">🌟</div>
+      <h2 id="celebration-title">Quest Cleared!</h2>
+      <p id="celebration-msg">Awesome coding! Your animation came to life!</p>
+      <div class="celebration-xp" id="celebration-xp">+100 XP</div>
+      <div class="celebration-actions">
+        <button class="btn btn-glass" id="btn-cel-stay">Keep Playing</button>
+        <button class="btn btn-primary btn-shimmer" id="btn-cel-next">Next Quest →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/sound.js"></script>
+  <script src="js/lessons.js"></script>
+  <script src="js/engines.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/arcade.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
